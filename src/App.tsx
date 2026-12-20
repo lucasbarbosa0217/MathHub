@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { Suspense, lazy, useState } from 'react';
 import { BrowserRouter, useLocation, useNavigate } from 'react-router-dom';
 import { Sidebar } from './components/Layout/Sidebar';
 import { Header } from './components/Layout/Header';
@@ -15,6 +15,11 @@ import { FracoesPage } from './fracoes/FracoesPage';
 
 // Razão e Proporção
 import { ImagensProporcaoPage, type PropTool } from './proporcao/imagens';
+
+// Equações — carregada sob demanda (traz MathLive, pesado)
+const EquacoesPage = lazy(() =>
+  import('./equacoes/EquacoesPage').then((m) => ({ default: m.EquacoesPage })),
+);
 
 const combToolByPage: Record<string, Tool> = {
   comb_permutacao:   'permutacao',
@@ -67,6 +72,11 @@ function AppShell() {
           {combTool && <LaboratorioPage activeTool={combTool} />}
           {isFrac && <FracoesPage activeSub={fracSub} />}
           {propTool && <ImagensProporcaoPage activeTool={propTool} />}
+          {page === 'eq_balanca' && (
+            <Suspense fallback={<div className="content-scroll" style={{ padding: '2rem 2.5rem', color: 'var(--text-3)' }}>Carregando editor…</div>}>
+              <EquacoesPage />
+            </Suspense>
+          )}
         </div>
       </div>
     </div>

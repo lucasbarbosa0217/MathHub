@@ -51,7 +51,7 @@ export function FracoesPage({ activeSub }: FracoesPageProps) {
     <div className="frac-module" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
 
       {/* Layout: conteúdo + painel de personalização lado a lado */}
-      <div style={{ flex: 1, display: 'flex', minHeight: 0, overflow: 'hidden' }}>
+      <div className="tool-layout" style={{ flex: 1, display: 'flex', minHeight: 0, overflow: 'hidden' }}>
         {/* min-width:0 é essencial para o scroll horizontal interno funcionar */}
         <div style={{ flex: 1, minWidth: 0, overflowY: 'auto', padding: '1.5rem 2rem' }}>
           <div style={{ maxWidth: 760, margin: '0 auto', fontSize: `${computed.fontScale}em` }}>

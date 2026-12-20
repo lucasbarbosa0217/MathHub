@@ -1,6 +1,6 @@
 import type { Page } from '../../types';
 
-const pageMeta: Record<Page, { title: string; subtitle: string; tool: 'comb'|'frac'|'prop'|'hub' }> = {
+const pageMeta: Record<Page, { title: string; subtitle: string; tool: 'comb'|'frac'|'prop'|'eq'|'hub' }> = {
   home:               { title: 'Início',                subtitle: 'Gerador de imagens de matemática',        tool: 'hub'  },
   comb_permutacao:    { title: 'Permutação',            subtitle: 'Todas as ordenações',                     tool: 'comb' },
   comb_combinacao:    { title: 'Combinação / Arranjo',  subtitle: 'Grupos com ou sem ordem',                 tool: 'comb' },
@@ -12,16 +12,18 @@ const pageMeta: Record<Page, { title: string; subtitle: string; tool: 'comb'|'fr
   frac_calculadora:   { title: 'Calculadora',           subtitle: 'Operações visuais com frações',           tool: 'frac' },
   frac_equivalentes:  { title: 'Equivalentes',          subtitle: 'Amplie e simplifique frações',            tool: 'frac' },
   frac_reta:          { title: 'Reta Real',             subtitle: 'Frações na reta numérica',                tool: 'frac' },
-  prop_simples:       { title: 'Regra de Três Simples', subtitle: 'Tabela com setas e cálculo',              tool: 'prop' },
+  prop_simples:       { title: 'Regra de Três Simples', subtitle: 'Tabela de razão com fator de escala',    tool: 'prop' },
   prop_composta:      { title: 'Regra de Três Composta',subtitle: 'Múltiplas grandezas D/I',                 tool: 'prop' },
   prop_conversao:     { title: 'Conversão de Medidas',  subtitle: 'Tabela completa de conversão',            tool: 'prop' },
+  eq_balanca:         { title: 'Equações — Balança',    subtitle: 'Resolução passo a passo com a balança',   tool: 'eq'   },
 };
 
-const pill: Record<'comb'|'frac'|'prop'|'hub', { label: string; bg: string; color: string }> = {
+const pill: Record<'comb'|'frac'|'prop'|'eq'|'hub', { label: string; bg: string; color: string }> = {
   hub:  { label: '',             bg: 'transparent',         color: 'transparent'      },
   comb: { label: 'Combinatória', bg: 'var(--accent-soft)',   color: 'var(--accent)'    },
   frac: { label: 'Frações',      bg: 'var(--accent-2-soft)', color: 'var(--accent-2)'  },
   prop: { label: 'Razão e Prop.', bg: 'var(--success-soft)', color: 'var(--success)'   },
+  eq:   { label: 'Equações',     bg: 'var(--warning-soft)',  color: 'var(--warning)'   },
 };
 
 export function Header({ currentPage, onMenuToggle }: { currentPage: Page; onMenuToggle: () => void }) {

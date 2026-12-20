@@ -20,5 +20,9 @@ export type PropPage =
   | 'prop_composta'
   | 'prop_conversao';
 
+// ─── Equações ────────────────────────────────────────────────────────────────
+export type EqPage =
+  | 'eq_balanca';
+
 // ─── Hub ─────────────────────────────────────────────────────────────────────
-export type Page = 'home' | CombPage | FracPage | PropPage;
+export type Page = 'home' | CombPage | FracPage | PropPage | EqPage;

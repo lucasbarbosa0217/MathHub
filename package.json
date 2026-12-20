@@ -10,10 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@cortex-js/compute-engine": "^0.173.0",
     "@types/html2canvas": "^0.5.35",
     "framer-motion": "^11.18.2",
     "html2canvas": "^1.4.1",
     "katex": "^0.16.47",
+    "mathlive": "^0.111.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8"

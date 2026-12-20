@@ -56,7 +56,7 @@ export function StylePanel({
 }: StylePanelProps) {
   const { fonts, loaded, load } = useUserFonts();
   return (
-    <div style={{
+    <div className="style-panel" style={{
       width: 260, flexShrink: 0,
       borderLeft: '1px solid var(--border)',
       padding: '1rem 0.9rem',

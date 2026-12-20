@@ -687,7 +687,7 @@ export function LaboratorioPage({ activeTool }: { activeTool: Tool }) {
   const meta = combToolMeta[activeTool];
 
   return (
-    <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+    <div className="tool-layout" style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
       <main style={{ flex: 1, minWidth: 0, padding: '2rem 2.5rem', overflowY: 'auto' }}>
         <LabStyleContext.Provider value={labStyle}>
           <div key={activeTool} className="animate-fade" style={{ maxWidth: 820 }}>

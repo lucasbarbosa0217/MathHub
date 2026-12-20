@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Page, CombPage, FracPage, PropPage } from '../../types';
+import type { Page, CombPage, FracPage, PropPage, EqPage } from '../../types';
 
 interface NavItem { id: Page; label: string; icon: string }
 
@@ -25,9 +25,14 @@ const propItems: NavItem[] = [
   { id: 'prop_conversao', label: 'Conversão de Medidas',   icon: '⚖' },
 ];
 
+const eqItems: NavItem[] = [
+  { id: 'eq_balanca', label: 'Balança', icon: '⚖️' },
+];
+
 function isCombPage(p: Page): p is CombPage { return String(p).startsWith('comb_'); }
 function isFracPage(p: Page): p is FracPage { return String(p).startsWith('frac_'); }
 function isPropPage(p: Page): p is PropPage { return String(p).startsWith('prop_'); }
+function isEqPage(p: Page): p is EqPage { return String(p).startsWith('eq_'); }
 
 /* ── NavBtn ───────────────────────────────────────────────────────────────── */
 function NavBtn({ item, active, accentVar, onClick }:
@@ -158,6 +163,10 @@ export function Sidebar({ currentPage, onNavigate, isOpen, onClose }: SidebarPro
           <Section label="Razão e Proporção" badge="∝"  accentRgb="62,207,142"  borderRgb="62,207,142"
             active={isPropPage(currentPage)} defaultOpen={isPropPage(currentPage)}
             items={propItems} currentPage={currentPage} onNavigate={onNavigate} onClose={onClose} />
+
+          <Section label="Equações"          badge="⚖️" accentRgb="245,166,35"  borderRgb="245,166,35"
+            active={isEqPage(currentPage)} defaultOpen={isEqPage(currentPage)}
+            items={eqItems} currentPage={currentPage} onNavigate={onNavigate} onClose={onClose} />
         </nav>
 
         <div style={{ padding: '0.65rem 1.1rem', borderTop: '1px solid var(--border)', flexShrink: 0, fontSize: '0.68rem', color: 'var(--text-3)' }}>

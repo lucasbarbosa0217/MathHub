@@ -19,6 +19,7 @@ export const PAGE_TO_PATH: Record<Page, string> = {
   prop_simples:      '/proporcao/regra-de-tres-simples',
   prop_composta:     '/proporcao/regra-de-tres-composta',
   prop_conversao:    '/proporcao/conversao',
+  eq_balanca:        '/equacoes/balanca',
 };
 
 export const PATH_TO_PAGE: Record<string, Page> = Object.fromEntries(

@@ -66,6 +66,19 @@ const tools: Tool[] = [
       { label: 'Conversão de Medidas',   page: 'prop_conversao' },
     ],
   },
+  {
+    id: 'equacoes',
+    icon: '⚖️',
+    iconBg: 'linear-gradient(135deg,#f5a623,#e17055)',
+    name: 'Equações',
+    tagline: 'Modelo de balança passo a passo',
+    description: 'Resolva equações do 1º grau com o modelo de balança, aplicando a operação inversa nos dois lados até isolar o x.',
+    highlight: 'var(--warning)',
+    highlightSoft: 'var(--warning-soft)',
+    items: [
+      { label: 'Balança', page: 'eq_balanca' },
+    ],
+  },
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
@@ -73,7 +86,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="page-body animate-fade" style={{ maxWidth: 1080 }}>
 
       {/* Hero */}
-      <div style={{
+      <div className="home-hero" style={{
         background: 'linear-gradient(135deg,rgba(79,142,247,0.07) 0%,rgba(124,94,248,0.07) 100%)',
         border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)',
         padding: '2rem 2.25rem', marginBottom: '1.75rem', position: 'relative', overflow: 'hidden',
@@ -92,7 +105,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </div>
 
       {/* Tool cards */}
-      <div style={{ display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1.1rem' }}>
+      <div className="tool-cards-grid">
         {tools.map(tool => (
           <div key={tool.id} className="card" style={{ display:'flex',flexDirection:'column',gap:'0.9rem',transition:'all 0.18s' }}
             onMouseEnter={e => { const el=e.currentTarget as HTMLElement; el.style.borderColor=tool.highlight; el.style.transform='translateY(-2px)'; el.style.boxShadow='0 10px 28px rgba(0,0,0,0.25)'; }}

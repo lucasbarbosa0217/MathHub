@@ -102,55 +102,16 @@ function FieldInput({
 
 // ─── Ferramenta 1: Regra de Três Simples ─────────────────────────────────────
 
-function ArrowSVG({ direction }: { direction: 'same' | 'opposite' }) {
+/** Seta vertical indicando o sentido da grandeza na proporção. */
+function R3Arrow({ down, color }: { down: boolean; color: string }) {
+  // seta para baixo (down) ou para cima, cobrindo a altura das duas linhas
   return (
-    <svg
-      width="28"
-      height="48"
-      viewBox="0 0 28 48"
-      style={{ display: 'block' }}
-    >
-      {direction === 'same' ? (
-        // Both arrows pointing down
-        <>
-          <line
-            x1="14" y1="4" x2="14" y2="20"
-            stroke="#4f8ef7" strokeWidth="2" strokeLinecap="round"
-          />
-          <polyline
-            points="8,15 14,22 20,15"
-            fill="none" stroke="#4f8ef7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-          />
-          <line
-            x1="14" y1="27" x2="14" y2="43"
-            stroke="#4f8ef7" strokeWidth="2" strokeLinecap="round"
-          />
-          <polyline
-            points="8,38 14,45 20,38"
-            fill="none" stroke="#4f8ef7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-          />
-        </>
-      ) : (
-        // First arrow down, second arrow up
-        <>
-          <line
-            x1="14" y1="4" x2="14" y2="20"
-            stroke="#f5a623" strokeWidth="2" strokeLinecap="round"
-          />
-          <polyline
-            points="8,15 14,22 20,15"
-            fill="none" stroke="#f5a623" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-          />
-          <line
-            x1="14" y1="27" x2="14" y2="43"
-            stroke="#f5a623" strokeWidth="2" strokeLinecap="round"
-          />
-          <polyline
-            points="8,32 14,25 20,32"
-            fill="none" stroke="#f5a623" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-          />
-        </>
-      )}
+    <svg width="24" height="70" viewBox="0 0 24 70" style={{ display: 'block' }}>
+      <line x1="12" y1={down ? 6 : 64} x2="12" y2={down ? 64 : 6} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
+      <polyline
+        points={down ? '5,56 12,64 19,56' : '5,14 12,6 19,14'}
+        fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -170,15 +131,20 @@ function SimpleR3Tool() {
   const hasAll =
     !isNaN(numA1) && !isNaN(numB1) && !isNaN(numA2) && numA1 !== 0;
 
+  const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 4 });
+
   let result: number | null = null;
   let formula = '';
+  // Fator de escala k que leva A1 -> A2. Na proporção direta o MESMO k leva
+  // B1 -> x; na inversa, o fator inverso (1/k) é que age em B.
+  const k = hasAll ? numA2 / numA1 : null;
   if (hasAll) {
     if (tipo === 'direta') {
       result = (numA2 * numB1) / numA1;
-      formula = `x = (${numA2} × ${numB1}) / ${numA1} = ${result.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}`;
+      formula = `x = (${fmt(numB1)} × ${fmt(numA2)}) ÷ ${fmt(numA1)} = ${fmt(result)}`;
     } else {
       result = (numA1 * numB1) / numA2;
-      formula = `x = (${numA1} × ${numB1}) / ${numA2} = ${result.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}`;
+      formula = `x = (${fmt(numB1)} × ${fmt(numA1)}) ÷ ${fmt(numA2)} = ${fmt(result)}`;
     }
   }
 
@@ -194,6 +160,7 @@ function SimpleR3Tool() {
   return (
     <div>
       <div
+        className="form-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
@@ -298,111 +265,69 @@ function SimpleR3Tool() {
             Regra de Três {tipo === 'direta' ? 'Direta' : 'Inversa'}
           </div>
 
-          {/* Table + arrows */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            {/* Arrow col */}
-            <ArrowSVG direction={tipo === 'direta' ? 'same' : 'opposite'} />
+          {/* Tabela de razão com setas de sentido + fator de escala */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            {/* Seta da 1ª grandeza (sempre "para baixo" = de cima para baixo) */}
+            <R3Arrow down color={tipo === 'direta' ? '#4f8ef7' : '#f5a623'} />
 
-            {/* Table */}
+            {/* Tabela das duas grandezas */}
             <table
               style={{
                 borderCollapse: 'collapse',
-                fontSize: '0.95rem',
+                fontSize: '1rem',
                 fontFamily: "'JetBrains Mono', monospace",
-                flex: 1,
               }}
             >
               <thead>
                 <tr>
-                  <th
-                    style={{
-                      background: headerBg,
-                      color: '#1a5aad',
-                      padding: '0.5rem 1rem',
-                      border: '1px solid #c5d5f7',
-                      fontWeight: 700,
-                      fontSize: '0.82rem',
-                    }}
-                  >
-                    {g1}
-                  </th>
-                  <th
-                    style={{
-                      background: headerBg,
-                      color: '#1a5aad',
-                      padding: '0.5rem 1rem',
-                      border: '1px solid #c5d5f7',
-                      fontWeight: 700,
-                      fontSize: '0.82rem',
-                    }}
-                  >
-                    {g2}
-                  </th>
+                  {[g1, g2].map((g, i) => (
+                    <th key={i} style={{ background: headerBg, color: '#1a5aad', padding: '0.5rem 1.1rem', border: '1px solid #c5d5f7', fontWeight: 700, fontSize: '0.82rem', fontFamily: "'Inter', sans-serif" }}>{g}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td
-                    style={{
-                      padding: '0.5rem 1rem',
-                      border: '1px solid #d0d8ea',
-                      textAlign: 'center',
-                      background: cellBg,
-                      color: '#1a2032',
-                    }}
-                  >
-                    {a1 || '—'}
-                  </td>
-                  <td
-                    style={{
-                      padding: '0.5rem 1rem',
-                      border: '1px solid #d0d8ea',
-                      textAlign: 'center',
-                      background: cellBg,
-                      color: '#1a2032',
-                    }}
-                  >
-                    {b1 || '—'}
-                  </td>
+                  <td style={{ padding: '0.55rem 1.1rem', border: '1px solid #d0d8ea', textAlign: 'center', background: cellBg, color: '#1a2032', fontWeight: 600 }}>{a1 || '—'}</td>
+                  <td style={{ padding: '0.55rem 1.1rem', border: '1px solid #d0d8ea', textAlign: 'center', background: cellBg, color: '#1a2032', fontWeight: 600 }}>{b1 || '—'}</td>
                 </tr>
                 <tr>
-                  <td
-                    style={{
-                      padding: '0.5rem 1rem',
-                      border: '1px solid #d0d8ea',
-                      textAlign: 'center',
-                      background: cellBg,
-                      color: '#1a2032',
-                    }}
-                  >
-                    {a2 || '—'}
-                  </td>
-                  <td
-                    style={{
-                      padding: '0.5rem 1rem',
-                      border: '1px solid #d0d8ea',
-                      textAlign: 'center',
-                      background:
-                        result !== null ? '#fffde7' : cellBg,
-                      color: result !== null ? '#b45309' : '#9ba8bf',
-                      fontWeight: result !== null ? 700 : 400,
-                    }}
-                  >
-                    {result !== null
-                      ? result.toLocaleString('pt-BR', {
-                          maximumFractionDigits: 4,
-                        })
-                      : '?'}
+                  <td style={{ padding: '0.55rem 1.1rem', border: '1px solid #d0d8ea', textAlign: 'center', background: cellBg, color: '#1a2032', fontWeight: 600 }}>{a2 || '—'}</td>
+                  <td style={{ padding: '0.55rem 1.1rem', border: '1px solid #c5d5f7', textAlign: 'center', background: result !== null ? '#fffde7' : cellBg, color: result !== null ? '#b45309' : '#9ba8bf', fontWeight: 700 }}>
+                    {result !== null ? fmt(result) : 'x'}
                   </td>
                 </tr>
               </tbody>
             </table>
 
-            {/* Arrow col (right side) */}
-            <ArrowSVG direction={tipo === 'direta' ? 'same' : 'opposite'} />
+            {/* Seta da 2ª grandeza: mesmo sentido na direta, oposto na inversa */}
+            <R3Arrow down={tipo === 'direta'} color={tipo === 'direta' ? '#4f8ef7' : '#f5a623'} />
+
+            {/* Coluna do fator de escala: mostra o mesmo fator agindo nas duas
+                grandezas (direta) ou o fator inverso na 2ª (inversa) */}
+            {hasAll && k !== null && (
+              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4, minWidth: 78 }}>
+                <div style={{ fontSize: '0.7rem', color: '#6b7a99', textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>
+                  mesmo fator
+                </div>
+                <div style={{
+                  background: tipo === 'direta' ? '#e8f0fe' : '#fff4e5',
+                  border: `1px solid ${tipo === 'direta' ? '#4f8ef7' : '#f5a623'}`,
+                  borderRadius: 6, padding: '0.4rem 0.5rem', textAlign: 'center',
+                  color: tipo === 'direta' ? '#1a5aad' : '#b45309', fontWeight: 700,
+                  fontFamily: "'JetBrains Mono', monospace", fontSize: '0.9rem',
+                }}>
+                  {tipo === 'direta' ? `× ${fmt(k)}` : `÷ ${fmt(k)}`}
+                </div>
+                <div style={{ fontSize: '0.68rem', color: '#6b7a99', textAlign: 'center', lineHeight: 1.3, fontFamily: "'Inter', sans-serif" }}>
+                  {tipo === 'direta'
+                    ? 'cresce junto'
+                    : 'quando uma sobe, a outra desce'}
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Formula */}
+          {/* Passo a passo */}
           {formula && (
             <div
               style={{
@@ -414,9 +339,11 @@ function SimpleR3Tool() {
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '0.9rem',
                 color: '#1a5aad',
+                lineHeight: 1.6,
               }}
             >
-              {formula}
+              <div>{tipo === 'direta' ? `${fmt(numA2)} ÷ ${fmt(numA1)} = ${fmt(k!)}` : `${fmt(numA2)} ÷ ${fmt(numA1)} = ${fmt(k!)} (na inversa, aplicamos o inverso)`}</div>
+              <div>{formula}</div>
             </div>
           )}
         </EditableArea>
@@ -499,6 +426,7 @@ function ComposedR3Tool() {
     <div>
       {/* Base value */}
       <div
+        className="form-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
@@ -696,6 +624,19 @@ function ComposedR3Tool() {
                 >
                   Tipo
                 </th>
+                <th
+                  style={{
+                    background: headerBg,
+                    color: '#1a5aad',
+                    padding: '0.45rem 0.75rem',
+                    border: '1px solid #c5d5f7',
+                    textAlign: 'center',
+                    fontWeight: 700,
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  Fator
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -748,6 +689,20 @@ function ComposedR3Tool() {
                   >
                     {row.type === 'D' ? 'Direta' : 'Inversa'}
                   </td>
+                  <td
+                    style={{
+                      padding: '0.45rem 0.75rem',
+                      border: '1px solid #d0d8ea',
+                      textAlign: 'center',
+                      background: cellBg,
+                      color: '#1a5aad',
+                      fontWeight: 700,
+                    }}
+                  >
+                    {row.val1 && row.val2
+                      ? (row.type === 'D' ? `× ${row.val2}/${row.val1}` : `× ${row.val1}/${row.val2}`)
+                      : '—'}
+                  </td>
                 </tr>
               ))}
               {/* Result row */}
@@ -789,6 +744,18 @@ function ComposedR3Tool() {
                         maximumFractionDigits: 4,
                       })
                     : '?'}
+                </td>
+                <td
+                  style={{
+                    padding: '0.45rem 0.75rem',
+                    border: '1px solid #c5d5f7',
+                    background: '#fffde7',
+                    textAlign: 'center',
+                    color: '#9ba8bf',
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  —
                 </td>
                 <td
                   style={{
@@ -1005,6 +972,7 @@ function ConversionTool() {
 
       {/* Value + units */}
       <div
+        className="form-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr 1fr',
@@ -1264,7 +1232,7 @@ function ConversionTool() {
 export type PropTool = 'simples' | 'composta' | 'conversao';
 
 export const propToolMeta: Record<PropTool, { label: string; icon: string; desc: string }> = {
-  simples:   { label: 'Regra de Três Simples',  icon: '↕', desc: 'Tabela com setas e cálculo automático' },
+  simples:   { label: 'Regra de Três Simples',  icon: '↕', desc: 'Tabela de razão com fator de escala' },
   composta:  { label: 'Regra de Três Composta', icon: '⇶', desc: 'Múltiplas grandezas D/I' },
   conversao: { label: 'Conversão de Medidas',   icon: '⚖', desc: 'Tabela completa de conversão' },
 };
@@ -1302,7 +1270,7 @@ export function ImagensProporcaoPage({ activeTool }: { activeTool: PropTool }) {
 
   return (
     <PropStyleContext.Provider value={propStyle}>
-    <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+    <div className="tool-layout" style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
       <main style={{ flex: 1, padding: '2rem 2.5rem', overflowY: 'auto' }}>
         <div key={activeTool} className="animate-fade">
           <h2 style={{ marginBottom: '0.4rem' }}>{meta.icon} {meta.label}</h2>
